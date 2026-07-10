@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF9F6;
+  --color-beige: #F5EFEB;
+  --color-rosegold: #C88D94;
+  --color-softpink: #FFF0F5;
+  --color-lavender: #E6E6FA;
+  --color-gold: #D4AF37;
+  --color-luxury-dark: #1A1817;
+  --color-luxury-text: #3D3735;
+}
+
+:root {
+  --background: #FAF9F6;
+  --foreground: #3D3735;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-shadow: rgba(183, 110, 121, 0.05);
+  --glass-dark-bg: rgba(26, 24, 23, 0.85);
+  --glass-dark-border: rgba(255, 255, 255, 0.05);
+  --scrollbar-track: #FAF9F6;
+  --card-hover-bg: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="dark"] {
+  --background: #0F0E0D;
+  --foreground: #E8E4E0;
+  --glass-bg: rgba(30, 28, 27, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  --glass-dark-bg: rgba(20, 18, 17, 0.9);
+  --glass-dark-border: rgba(255, 255, 255, 0.06);
+  --scrollbar-track: #0F0E0D;
+  --card-hover-bg: rgba(40, 38, 36, 0.7);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Premium Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: #C88D94;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B76E79;
+}
+
+/* Luxury Soft Background Blurs */
+.ambient-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.glow-rosegold {
+  background: radial-gradient(circle, #C88D94 0%, rgba(200,141,148,0) 70%);
+}
+
+.glow-lavender {
+  background: radial-gradient(circle, #E6E6FA 0%, rgba(230,230,250,0) 70%);
+}
+
+.glow-gold {
+  background: radial-gradient(circle, #E1C699 0%, rgba(225,198,153,0) 70%);
+}
+
+/* Glassmorphism Cards */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+  transition: background 0.5s ease, border-color 0.5s ease;
+}
+
+.glass-panel-dark {
+  background: var(--glass-dark-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================
+   FLOATING ANIMATIONS
+   ============================================ */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.65; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 8s ease-in-out infinite;
+}
+
+/* Custom Interactive Try-On Slider */
+.split-slider-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ============================================
+   WALK CYCLE KEYFRAMES
+   ============================================ */
+@keyframes sway-arm-left {
+  0%, 100% { transform: rotate(-25deg); }
+  50% { transform: rotate(15deg); }
+}
+@keyframes sway-arm-right {
+  0%, 100% { transform: rotate(15deg); }
+  50% { transform: rotate(-25deg); }
+}
+@keyframes swing-leg-left {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-20deg); }
+}
+@keyframes swing-leg-right {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
+}
+@keyframes bob-body {
+  0%, 50%, 100% { transform: translateY(0px); }
+  25%, 75% { transform: translateY(-3px); }
+}
+
+.walk-arm-l {
+  animation: sway-arm-left 0.8s ease-in-out infinite;
+  transform-origin: 50% 10%;
+}
+.walk-arm-r {
+  animation: sway-arm-right 0.8s ease-in-out infinite;
+  transform-origin: 50% 10%;
+}
+.walk-leg-l {
+  animation: swing-leg-left 0.8s ease-in-out infinite;
+  transform-origin: 50% 5%;
+}
+.walk-leg-r {
+  animation: swing-leg-right 0.8s ease-in-out infinite;
+  transform-origin: 50% 5%;
+}
+.walk-body {
+  animation: bob-body 0.8s ease-in-out infinite;
+}
+
+/* ============================================
+   3D CARD EFFECTS
+   ============================================ */
+.tilt-card {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+.tilt-card:hover {
+  transform: translateY(-8px) scale(1.03) rotateX(3deg) rotateY(-2deg);
+  box-shadow: 0 20px 40px rgba(200, 141, 148, 0.12);
+}
+
+.tilt-inner {
+  transform: translateZ(20px);
+}
+
+/* Cursor Trail Ambient Light */
+.cursor-glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,141,148,0.1) 0%, rgba(200,141,148,0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transition: transform 0.12s ease-out;
+}
+
+/* ============================================
+   PREMIUM SHIMMER & GLOW ANIMATIONS
+   ============================================ */
+@keyframes shimmer-text {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-shimmer-text {
+  animation: shimmer-text 3s ease-in-out infinite;
+}
+
+/* Spotlight sweeping beam */
+@keyframes spotlight-sweep {
+  0% { transform: translateX(-100%) rotate(15deg); }
+  100% { transform: translateX(200%) rotate(15deg); }
+}
+
+.spotlight-beam {
+  animation: spotlight-sweep 4s ease-in-out infinite;
+}
+
+/* Neon pulsing border */
+@keyframes neon-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(200,141,148,0.2), 0 0 20px rgba(200,141,148,0.1); }
+  50% { box-shadow: 0 0 15px rgba(200,141,148,0.4), 0 0 40px rgba(200,141,148,0.2), 0 0 60px rgba(212,175,55,0.1); }
+}
+
+.neon-border {
+  animation: neon-glow 3s ease-in-out infinite;
+}
+
+/* Perspective floor for runway */
+.runway-floor {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(200,141,148,0.03) 40%,
+    rgba(200,141,148,0.08) 100%
+  );
+  transform: perspective(800px) rotateX(45deg);
+  transform-origin: center bottom;
+}
+
+/* Floating orbs */
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+.orbit-particle {
+  animation: orbit 6s linear infinite;
+}
+
+/* Glitter rain effect */
+@keyframes rain-fall {
+  0% { transform: translateY(-10px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(100px); opacity: 0; }
+}
+
+/* Scale entrance */
+@keyframes scale-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Slide up entrance */
+@keyframes slide-up {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up-delay-1 {
+  animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.animate-slide-up-delay-2 {
+  animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.animate-slide-up-delay-3 {
+  animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+/* Gradient rotation */
+@keyframes gradient-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-rotate 4s ease infinite;
+}
+
+/* Twirl continuous animation on hover */
+@keyframes twirl-continuous {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.twirl-active {
+  animation: twirl-continuous 8s linear infinite;
+}
+
